@@ -1,6 +1,6 @@
 # A rigorous tree-level upper bound on the R⁴ coefficient in ten dimensions
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Proof with computer-verified parts, not formalised, not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Proof with computer-verified parts, not formalised, not peer reviewed.
 
 At weak coupling and with maximal supersymmetry, the first correction to ten-dimensional supergravity is the R⁴ term, with coefficient g₀. How large can it be in units of Newton's constant G and of the mass M of the lightest massive state?
 
@@ -14,7 +14,13 @@ The type II string has 2ζ(3) = 2.404…
 The bound is a tree-level statement. It says nothing at finite Planck length.
 
 **Credit, and what is new.** The method is due to Caron-Huot, Mazáč, Rastelli and Simmons-Duffin ([arXiv 2102.08951](https://arxiv.org/abs/2102.08951)), who found 3.000 with a numerical linear program. Albert, Knop and Rastelli ([arXiv 2406.12959](https://arxiv.org/abs/2406.12959), equation 3.24) found
-the smaller numerical value 2.969. New here is a proof for one explicit functional with rational coefficients: it is positive for all masses m ≥ M and all even spins. We found no earlier proof of this kind. If you know one, please open an issue and it will be credited.
+the smaller numerical value 2.969.
+
+The first proof of an upper bound for all masses and all even spins that we know is due to D. Valentino ([7 December 2026](https://doi.org/10.5281/zenodo.24944450)): g₀ M⁶/(8πG) ≤ 14/3 in every dimension D ≥ 7, in Lean 4. For D = 10 he also reports the value 2.97998; it is not among his Lean statements, and by his account the exact certificates cover the spins up to 256 and fourteen unbounded sectors.
+M. Ruckman ([July 2026](https://github.com/mruckman1/gravitational-positivity-bounds)) has exact certificates with the value 3.0401 for the spins up to 120, conditional on positivity for larger spins.
+New here is the constant 2.97730 for D = 10 with a complete proof: one explicit functional with rational coefficients that is positive for all masses m ≥ M and all even spins. If you know an earlier result of this kind, please open an issue and it will be credited.
+
+**Version 1.1** adds the credit to Valentino and Ruckman. We found their works on 23 December 2026, after version 1.0 was public; version 1.0 said that we knew no earlier proof of this kind. The theorem, the proof and the programs are unchanged.
 
 **Relation to our other paper.** [quantavane-r4-bootstrap-axioms](https://github.com/arhancanli/quantavane-r4-bootstrap-axioms) shows that crossing, analyticity and unitarity alone give no positive *lower* bound on the R⁴ coefficient in Planck units. Here we have an *upper* bound in units of the mass M, at weak coupling. Neither statement implies or contradicts the other.
 

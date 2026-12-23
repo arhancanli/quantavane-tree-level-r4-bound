@@ -9,16 +9,16 @@
 \newcommand{\cA}{\mathcal A}\newcommand{\kt}{\tilde\kappa}\newcommand{\NN}{\mathcal N}\newcommand{\avg}[1]{\big\langle #1\big\rangle}
 \title{A rigorous tree-level upper bound\\ on the $R^4$ coefficient in ten dimensions}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, 23 December 2026}
+\date{Preprint, version 1.1, 23 December 2026}
 \begin{document}
 \maketitle\sloppy
 
 \begin{abstract}
-At weak coupling and with maximal supersymmetry, the coefficient $g_0$ of the $R^4$ term in ten dimensions is bounded from above in units of Newton's constant $G$ and of the mass $M$ of the lightest massive state. Caron-Huot, Maz\'a\v c, Rastelli and Simmons-Duffin found $g_0M^6/(8\pi G)\le3.000$ with a numerical linear program. We prove a bound of this
-kind. We write down an explicit functional with rational coefficients and prove that it is positive for every mass $m\ge M$ and every even spin. This gives
+At weak coupling and with maximal supersymmetry, the coefficient $g_0$ of the $R^4$ term in ten dimensions is bounded from above in units of Newton's constant $G$ and of the mass $M$ of the lightest massive state. Caron-Huot, Maz\'a\v c, Rastelli and Simmons-Duffin found $g_0M^6/(8\pi G)\le3.000$ with a numerical linear program, and D.~Valentino proved the bound $\frac{14}3$ in Lean~4, before this paper, for all masses, all even spins and every dimension $D\ge7$. We prove a stronger bound
+for $D=10$. We write down an explicit functional with rational coefficients and prove that it is positive for every mass $m\ge M$ and every even spin. This gives
 \[\frac{g_0M^6}{8\pi G}\ \le\ \frac{346547449091951}{116396269322912}\ =\ 2.97730\ldots\]
 The type II string has $2\zeta(3)=2.404\ldots$ The proof assumes two dispersive sum rules, integrated against two fixed functions, and positivity. Crossing symmetry, Regge boundedness and the forward limit are behind these sum rules; they are assumed and not proved. Loops are neglected, and nothing is said at finite Planck length.
-Positivity is proved by analytic estimates at large impact parameter and by computations with exact integers and with rigorous error bounds elsewhere. New here is the proof. The method is that of the authors above, and the literature contains a slightly smaller numerical value, $2.969$.
+Positivity is proved by analytic estimates at large impact parameter and by computations with exact integers and with rigorous error bounds elsewhere. New here is this constant with a complete proof. The method is that of Caron-Huot and his coauthors. The literature contains a slightly smaller numerical value, $2.969$, and Valentino reports the value $2.97998$, with exact certificates that by his account cover the spins up to $256$ and fourteen unbounded sectors.
 \end{abstract}
 
 \section{Introduction}
@@ -29,7 +29,7 @@ The first term is graviton exchange and $g_0$ is the coefficient of the $R^4$ te
 Caron-Huot, Maz\'a\v c, Rastelli and Simmons-Duffin \cite{CMRS} answered this question with dispersive sum rules that are smeared over the momentum transfer. Their bound is $0\le g_0M^6/(8\pi G)\le3.000$ \cite[(3.42)]{CMRS}. The upper end was found with a numerical linear program, on a discrete set of masses and a finite set of spins. Albert, Knop and Rastelli
 \cite[(3.24)]{AKR} repeated the computation with more null constraints and found $2.969$, also numerically. The tree-level type II string has $g_0M^6/(8\pi G)=2\zeta(3)=2.404\ldots$
 
-\textbf{The result.} We give a proof of a bound of this type. The sum rules, the kind of functional and the idea to smear are taken from \cite{CMRS}. What we add is one explicit functional with rational coefficients and a proof that it is positive for all masses and all spins. The conditions (H1) and (H2) are stated in Section \ref{rules}.
+\textbf{The result.} We prove a bound of this type that is close to these numerical values. The sum rules, the kind of functional and the idea to smear are taken from \cite{CMRS}. What we add is one explicit functional with rational coefficients and a proof that it is positive for all masses and all spins. The conditions (H1) and (H2) are stated in Section \ref{rules}.
 
 \begin{theorem}\label{main} Assume positivity \textup{(H1)} and the two smeared sum rules \textup{(H2)}. Then
 \[\frac{g_0M^6}{8\pi G}\ \le\ \frac{346547449091951}{116396269322912}\ <\ 2.978 .\]\end{theorem}
@@ -39,8 +39,12 @@ Caron-Huot, Maz\'a\v c, Rastelli and Simmons-Duffin \cite{CMRS} answered this qu
 \textbf{Relation to the lower bound at finite Planck length.} In units of the Planck length $\ell_P$ put $\alpha=g_0/(8\pi G\,\ell_P^6)$. In \cite{Can} we show that crossing symmetry, analyticity, unitarity and the low-energy terms listed there, without weak coupling, do not give a positive \emph{lower} bound on $\alpha$. The two statements concern different ends and different units.
 Theorem \ref{main} reads $\alpha<2.978/(M\ell_P)^6$ for $M\ell_P\ll1$. It limits $R^4$ from above relative to the mass $M$ and leaves $\alpha$ free as $M\ell_P\to0$; the result of \cite{Can} says that $\alpha$ is not limited away from zero by those conditions. Neither statement implies or contradicts the other.
 
-\textbf{Earlier work.} Besides \cite{CMRS,AKR} we know two related lines. The authors of \cite{CMRS} use the same method to bound coefficients in anti-de Sitter space \cite{CMRS2}. For the non-perturbative S-matrix problem there is a cone solver whose answers come with a certificate checked in high precision \cite{Gue}. We looked through titles and abstracts of the 269 papers that cite \cite{CMRS} or \cite{AKR}
-(INSPIRE, 23 December 2026) and found no proof with exact or interval arithmetic of a bound on $g_0$ at tree level. A remark inside a paper may have escaped us. If you know one, please tell the author.
+\textbf{Earlier proofs and certificates.} D.~Valentino \cite[Theorem~3.1]{Val} (7 December 2026) proved in Lean~4 that $0\le g_0M^6/(8\pi G)\le\frac{14}3$ in every dimension $D\ge7$, for all masses and all even spins. He assumes the two sum rules at every momentum transfer $0<p<M$, for a discrete tower of states with a summability condition. This is the earliest proof of an upper bound on $g_0$ for all masses and spins that we know. For $D=10$ he also reports a functional with the value $2.97998$ \cite[Table~3]{Val}. It is not among his Lean statements. According to the paper it is certified with Bernstein polynomials for $J\le256$ and in fourteen unbounded sectors; a report in his public repository adds evaluations at sample points with $J\le3000$. We read the paper and the report, and did not build the Lean files.
+M.~Ruckman \cite{Ruc} (July 2026) has certificates in exact arithmetic for $D=10$ with the value $3.0401$ for all even spins $J\le120$; the author states that they give a bound on $g_0$ only if positivity holds for larger spins too. For another coefficient, $g_2$ in the scattering of scalar particles coupled to gravity, a bound for all $D\ge5$, all even spins and all masses is proved in \cite{WM} (20 December 2026).
+What is new in the present paper is the constant $2.97730\ldots$ for $D=10$ with a proof for every even spin and every mass. We found these works on 23 December 2026, after version 1.0 of this paper was public.
+
+\textbf{Other related work.} Besides \cite{CMRS,AKR} we know two related lines. The authors of \cite{CMRS} use the same method to bound coefficients in anti-de Sitter space \cite{CMRS2}. For the non-perturbative S-matrix problem there is a cone solver whose answers come with a certificate checked in high precision \cite{Gue}. We looked through titles and abstracts of the 269 papers that cite \cite{CMRS} or \cite{AKR}
+(INSPIRE, 23 December 2026) and found no proof with exact or interval arithmetic of a bound on $g_0$ at tree level among them. That search did not cover Zenodo and GitHub, where \cite{Val} and \cite{Ruc} are. A remark inside a paper may have escaped us. If you know one, please tell the author.
 
 \section{The sum rules, and what is assumed}\label{rules}
 From here on $M=1$ and $8\pi G=1$. Let $P_J(y)=C^{(7/2)}_J(y)/C^{(7/2)}_J(1)$ be the Gegenbauer polynomial for ten dimensions with $P_J(1)=1$; then $|P_J|\le1$ on $[-1,1]$, and $P_J(-1)=1$ for even $J$. For $0<p<1$, $m\ge1$ and even $J$ put
@@ -256,5 +260,8 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{CMRS2} S.~Caron-Huot, D.~Maz\'a\v c, L.~Rastelli, D.~Simmons-Duffin, AdS bulk locality from sharp CFT bounds, JHEP 11 (2021) 164, arXiv:2106.10274.
 \bibitem{Can} A.~Canli, The $R^4$ coefficient in ten dimensions is not bounded away from zero by crossing, analyticity and unitarity alone, preprint, December 2026, \url{https://github.com/arhancanli/quantavane-r4-bootstrap-axioms}.
 \bibitem{Gue} A.~Guerrieri, scone: a cone solver for the S-matrix bootstrap, arXiv:2612.18881.
+\bibitem{Val} D.~Valentino, Machine-verified non-perturbative quantum gravity bounds from the S-matrix bootstrap, preprint, version 1.0, Zenodo, 7 December 2026, doi:10.5281/zenodo.24944450; programs and reports: \url{https://github.com/tin0d0/grav-smatrix-bootstrap-lean}.
+\bibitem{Ruc} M.~Ruckman, Exactly certified dispersive functionals from automated search, programs and certificates, July 2026, \url{https://github.com/mruckman1/gravitational-positivity-bounds}. We read the description in the repository.
+\bibitem{WM} Whetstone Math, Unbounded-spin certificates for gravitational dispersion relations and a photon helicity obstruction, preprint, 20 December 2026, hexagon:2612.04910.
 \end{thebibliography}
 \end{document}
