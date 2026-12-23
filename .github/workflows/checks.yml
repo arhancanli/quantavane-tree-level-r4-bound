@@ -1,0 +1,95 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash          # bash with -e and pipefail: a program that ends with an error fails the job
+    working-directory: programs
+jobs:
+  programs:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 'The constant'
+            command: 'bound.py'
+            expect: 'RESULT bound: OK 346547449091951 / 116396269322912 ='
+          - name: 'Control with the type II amplitude'
+            command: 'control.py'
+            expect: 'RESULT control: ALL AGREE'
+          - name: 'Test of the formulas'
+            command: 'test_ibp.py'
+            expect: 'RESULT test of the formulas: ALL AGREE'
+          - name: 'Region 1, program 1, J<=200'
+            command: 'check.py fun32_final.json A 0 202 all'
+            expect: 'RESULT region J in [0,202) b<=None: positive'
+          - name: 'Region 1, program 1, 202<=J<=350'
+            command: 'check.py fun32_final.json A 202 352 200'
+            expect: 'RESULT region J in [202,352) b<=200: positive'
+          - name: 'Region 1, program 1, 352<=J<=500'
+            command: 'check.py fun32_final.json A 352 502 200'
+            expect: 'RESULT region J in [352,502) b<=200: positive'
+          - name: 'Region 1, program 2, J<=200'
+            command: 'verify2.py fun32_final.json A 0 202 all'
+            expect: 'RESULT2 even J in [0,202) b<=all: positive on the closed interval (exact)'
+          - name: 'Region 1, program 2, 202<=J<=350'
+            command: 'verify2.py fun32_final.json A 202 352 200'
+            expect: 'RESULT2 even J in [202,352) b<=200: positive on the closed interval (exact)'
+          - name: 'Region 1, program 2, 352<=J<=500'
+            command: 'verify2.py fun32_final.json A 352 502 200'
+            expect: 'RESULT2 even J in [352,502) b<=200: positive on the closed interval (exact)'
+          - name: 'Region 2, program 1'
+            command: 'check.py fun32_final.json B 502 200'
+            expect: 'RESULT region J>=502 b<=200: positive'
+          - name: 'Region 3, program 1'
+            command: 'tail.py fun32_final.json 202 200 9'
+            expect: 'RESULT tail J>=202 b>=200.0 n=9: positive'
+          - name: 'Region 3, program 2'
+            command: 'verify3.py fun32_final.json T 202 200 10'
+            expect: 'RESULT2 tail J>=202 b>=200 n=10: positive (mpmath intervals)'
+          - name: 'Direct evaluation (a test)'
+            command: 'direct_check.py fun32_final.json'
+            expect: 'points, no value <= 0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 mpmath==1.4.1 numpy==2.5.4
+      - name: Run the program
+        run: |
+          python ${{ matrix.command }} | tee out.txt
+      - name: The positive result must be printed
+        env:
+          EXPECT: ${{ matrix.expect }}
+        run: |
+          grep '^RESULT' out.txt | grep -F -- "$EXPECT"
+  region2_program2:
+    name: 'Region 2, program 2, interval ${{ matrix.first }} and the next three'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96]
+    env:
+      F: ${{ matrix.first }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.9.0 mpmath==1.4.1 numpy==2.5.4
+      - name: Run the program on four of the 100 intervals in b
+        run: |
+          python verify3.py fun32_final.json B 502 200 $F $((F+4)) | tee out.txt
+      - name: The positive result must be printed
+        run: |
+          grep '^RESULT2' out.txt | grep -F -- "RESULT2 J>=502 $((2*F))<=b<=$((2*F+8)): positive (exact integers), patches $F to $((F+3)) of 100"

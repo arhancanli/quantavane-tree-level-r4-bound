@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cA}{\mathcal A}\newcommand{\kt}{\tilde\kappa}\newcommand{\NN}{\mathcal N}\newcommand{\avg}[1]{\big\langle #1\big\rangle}
+\title{A rigorous tree-level upper bound\\ on the $R^4$ coefficient in ten dimensions}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 23 December 2026}
+\begin{document}
+\maketitle\sloppy
+
+\begin{abstract}
+At weak coupling and with maximal supersymmetry, the coefficient $g_0$ of the $R^4$ term in ten dimensions is bounded from above in units of Newton's constant $G$ and of the mass $M$ of the lightest massive state. Caron-Huot, Maz\'a\v c, Rastelli and Simmons-Duffin found $g_0M^6/(8\pi G)\le3.000$ with a numerical linear program. We prove a bound of this
+kind. We write down an explicit functional with rational coefficients and prove that it is positive for every mass $m\ge M$ and every even spin. This gives
+\[\frac{g_0M^6}{8\pi G}\ \le\ \frac{346547449091951}{116396269322912}\ =\ 2.97730\ldots\]
+The type II string has $2\zeta(3)=2.404\ldots$ The proof assumes two dispersive sum rules, integrated against two fixed functions, and positivity. Crossing symmetry, Regge boundedness and the forward limit are behind these sum rules; they are assumed and not proved. Loops are neglected, and nothing is said at finite Planck length.
+Positivity is proved by analytic estimates at large impact parameter and by computations with exact integers and with rigorous error bounds elsewhere. New here is the proof. The method is that of the authors above, and the literature contains a slightly smaller numerical value, $2.969$.
+\end{abstract}
+
+\section{Introduction}
+\textbf{The question.} In a theory with maximal supersymmetry in $D=10$, the scattering of four gravitons is governed by one function $\cA(s,u)$, symmetric in $s,t,u$ with $s+t+u=0$. At low energy and at tree level \cite[(3.35)]{CMRS}
+\begin{equation}\label{low}\cA(s,u)=\frac{8\pi G}{stu}+g_0+g_2(s^2+t^2+u^2)+\dots\end{equation}
+The first term is graviton exchange and $g_0$ is the coefficient of the $R^4$ term. Let $M$ be the mass of the lightest massive state that is exchanged. How large can $g_0$ be in units of $G$ and $M$?
+
+Caron-Huot, Maz\'a\v c, Rastelli and Simmons-Duffin \cite{CMRS} answered this question with dispersive sum rules that are smeared over the momentum transfer. Their bound is $0\le g_0M^6/(8\pi G)\le3.000$ \cite[(3.42)]{CMRS}. The upper end was found with a numerical linear program, on a discrete set of masses and a finite set of spins. Albert, Knop and Rastelli
+\cite[(3.24)]{AKR} repeated the computation with more null constraints and found $2.969$, also numerically. The tree-level type II string has $g_0M^6/(8\pi G)=2\zeta(3)=2.404\ldots$
+
+\textbf{The result.} We give a proof of a bound of this type. The sum rules, the kind of functional and the idea to smear are taken from \cite{CMRS}. What we add is one explicit functional with rational coefficients and a proof that it is positive for all masses and all spins. The conditions (H1) and (H2) are stated in Section \ref{rules}.
+
+\begin{theorem}\label{main} Assume positivity \textup{(H1)} and the two smeared sum rules \textup{(H2)}. Then
+\[\frac{g_0M^6}{8\pi G}\ \le\ \frac{346547449091951}{116396269322912}\ <\ 2.978 .\]\end{theorem}
+
+\textbf{What is not claimed.} (H1) and (H2) are hypotheses. We do not prove them for quantum gravity or for any class of theories. The bound is a statement at leading order at weak coupling. It says nothing at finite Planck length. We do not claim that the constant is the smallest possible one. The numerical value $2.969$ of \cite{AKR} suggests that it is not, but we have not proved that value.
+
+\textbf{Relation to the lower bound at finite Planck length.} In units of the Planck length $\ell_P$ put $\alpha=g_0/(8\pi G\,\ell_P^6)$. In \cite{Can} we show that crossing symmetry, analyticity, unitarity and the low-energy terms listed there, without weak coupling, do not give a positive \emph{lower} bound on $\alpha$. The two statements concern different ends and different units.
+Theorem \ref{main} reads $\alpha<2.978/(M\ell_P)^6$ for $M\ell_P\ll1$. It limits $R^4$ from above relative to the mass $M$ and leaves $\alpha$ free as $M\ell_P\to0$; the result of \cite{Can} says that $\alpha$ is not limited away from zero by those conditions. Neither statement implies or contradicts the other.
+
+\textbf{Earlier work.} Besides \cite{CMRS,AKR} we know two related lines. The authors of \cite{CMRS} use the same method to bound coefficients in anti-de Sitter space \cite{CMRS2}. For the non-perturbative S-matrix problem there is a cone solver whose answers come with a certificate checked in high precision \cite{Gue}. We looked through titles and abstracts of the 269 papers that cite \cite{CMRS} or \cite{AKR}
+(INSPIRE, 23 December 2026) and found no proof with exact or interval arithmetic of a bound on $g_0$ at tree level. A remark inside a paper may have escaped us. If you know one, please tell the author.
+
+\section{The sum rules, and what is assumed}\label{rules}
+From here on $M=1$ and $8\pi G=1$. Let $P_J(y)=C^{(7/2)}_J(y)/C^{(7/2)}_J(1)$ be the Gegenbauer polynomial for ten dimensions with $P_J(1)=1$; then $|P_J|\le1$ on $[-1,1]$, and $P_J(-1)=1$ for even $J$. For $0<p<1$, $m\ge1$ and even $J$ put
+\begin{equation}\label{C}H(p;m,J)=\frac{(2m^2-p^2)\,P_J(1-2p^2/m^2)}{m^2-p^2}-\frac{2p^4}{m^4-p^4}.\end{equation}
+For $m=1$ the two terms have poles at $p=1$; they cancel, because $P_J(-1)=1$.
+
+\begin{itemize}\itemsep2pt
+\item[(H1)] \emph{Positivity.} There is a positive measure $\mu$ on the pairs $(m,J)$ with $m\ge1$ and $J\ge0$ even. We write $\langle X\rangle=\lim_{\Lambda\to\infty}\int_{m\le\Lambda}X(m,J)\,d\mu$.
+\item[(H2)] \emph{Smeared sum rules.} The sum rules \cite[(3.37),(3.41)]{CMRS}
+\begin{align}
+\frac1{p^2}&=\avg{m^2(2m^2-p^2)\,P_J(1-2p^2/m^2)},\tag{S1}\label{S1}\\
+g_0&=\avg{H(p;m,J)}\tag{S2}\label{S2}
+\end{align}
+hold after integration over $p$ against the two functions $f$ and $k$ of Section \ref{fun}: the integrals
+\[\Phi_f(m,J)=\int_0^1\!f(p)\,m^2(2m^2-p^2)P_J(1-2p^2/m^2)\,dp,\quad\Phi_k(m,J)=\int_0^1\!k(p)\,H(p;m,J)\,dp\]
+are $\mu$-integrable on $m\le\Lambda$ for every $\Lambda$, and $\langle\Phi_f\rangle=\int_0^1f(p)p^{-2}dp$, $\langle\Phi_k\rangle=g_0\int_0^1k(p)\,dp$.
+\end{itemize}
+With (H1) and (H2) as hypotheses Theorem \ref{main} is a mathematical statement and its proof is complete. In (H2) the integral over $p$ is done first, then the average up to $\Lambda$, and the limit is taken last. That the two operations can be exchanged is part of the assumption.
+
+\textbf{What goes into these assumptions.} We recall how \eqref{S1} and \eqref{S2} arise in \cite{CMRS}, to make visible what is assumed. This paragraph is not a proof.
+\begin{itemize}\itemsep2pt
+\item[(i)] \emph{Tree level.} Loops of massless particles are dropped. At fixed $u=-p^2\in(-1,0)$ the only singularities of $\cA$ below $s=1$ are then the massless poles. Without this neither the residues at low energy nor the forward limit in (v) make sense.
+\item[(ii)] \emph{Unitarity.} In a suitable component the supersymmetry factor in front of $\cA$ is $s^4$. The discontinuity at $s=m^2$ is a combination of the $P_J(1+2u/m^2)$ with coefficients $\rho_J\ge0$, and only even $J$ occur since $\cA$ is symmetric under $t\leftrightarrow u$. The positive factors, powers of $m$ included, are put into $\mu$. The upper bound $\rho_J\le2$ is not used.
+\item[(iii)] \emph{Analyticity, crossing and boundedness.} $\cA$ is analytic in the cut $s$ plane at fixed $u\in(-1,0)$, it is fully crossing symmetric, and $s^2\cA\to0$ as $|s|\to\infty$. Then the integral of $(s+u)\cA$ over a circle vanishes as the circle grows. The graviton pole contributes $1/(-u)$, a massive state and its image in the $t$ channel contribute $m^2(2m^2+u)P_J$ in the
+normalisation of $\mu$. This is \eqref{S1}. In the same way the integral of $\cA/s$ gives $g_0+2g_2u^2+\dots=\langle(2m^2+u)P_J(1+2u/m^2)/(m^2+u)\rangle$; the graviton pole drops out.
+\item[(iv)] \emph{The limit $s\to0$ in crossing.} To remove $g_2$ and all higher terms, \cite{CMRS} use the symmetry $s\leftrightarrow u$ of the unsubtracted dispersion relation and let $s\to0^-$. This gives
+$\langle(2m^2+u)P_J(1+2u/m^2)/(m^2+u)\rangle=\langle2m^4/(m^4-u^2)\rangle$.
+\item[(v)] \emph{The forward limit.} As $u\to0$ the sum rule in (iii) becomes $g_0=\langle2\rangle$. Adding this to the difference of the two sides in (iv) gives \eqref{S2}.
+\end{itemize}
+So \eqref{S2} needs more than boundedness: it needs crossing, the limit $s\to0$ and the forward limit. All of this is assumed here, in the smeared form (H2). As a test of signs and normalisation we checked numerically that the type II amplitude $\cA=\frac1{stu}\prod_{v=s,t,u}\frac{\Gamma(1-v)}{\Gamma(1+v)}$, whose first massive level is at $m=1$, satisfies
+\eqref{S1} and \eqref{S2} with $g_0=2\zeta(3)$ at $u=-0.4$ and $u=-0.8$.
+
+\section{The functional}\label{fun}
+Put $z=p^2$ and
+\begin{equation}\label{fk}f(p)=p^3F(p^2),\qquad k(p)=p\,\kappa(p^2),\end{equation}
+with polynomials $F(z)=\sum_{i=0}^{19}F_iz^i$ and $\kappa(z)=\sum_{i=0}^{12}\kappa_iz^i$, whose coefficients are the finite decimals in Table \ref{tab}. In terms of Jacobi polynomials with argument $2z-1$, normalised as usual by $P^{(a,b)}_j(1)=\binom{j+a}j$, the same functions are
+\[F(z)=\sum_{j=0}^{19}a_j\,P^{(0,1)}_j(2z-1),\qquad\kappa(z)=(1-z)\sum_{j=0}^{11}b_j\,P^{(2,1)}_j(2z-1).\]
+In particular $\kappa(1)=0$. We write $\kt(z)=\kappa(z)/(1-z)$, a polynomial. The functional was found by linear programming in floating-point arithmetic on a grid of masses and spins; then the $a_j$, $b_j$ were rounded to six decimals. How it was found plays no role in the proof.
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r|rr|rr}
+$i$&$a_i$&$b_i$&$F_i$&$\kappa_i$\\\hline
+0&7.800716&4.843406&15.371941&$-$132.205296\\
+1&5.559694&2.829446&$-$2572.255953&12921.850447\\
+2&7.179422&3.942179&183954.9661&$-$348001.80116\\
+3&13.700311&5.702744&$-$6646153.925215&4324015.535755\\
+4&18.927124&$-$2.322081&140959764.873774&$-$30502915.256626\\
+5&22.621874&$-$8&$-$1929893861.923566&135644371.235204\\
+6&25.845161&5.153366&18171580386.017916&$-$401830719.685894\\
+7&26.552433&$-$8&$-$122923693206.756585&813921170.98571\\
+8&24.337888&$-$8&615950714475.02164&$-$1132449224.09054\\
+9&18.453007&4.777519&$-$2335300854613.863994&1064549737.78003\\
+10&9.797768&$-$3.735758&6793701214390.138776&$-$645875754.059658\\
+11&0.327406&8&$-$15285597283542.443676&228213729.712028\\
+12&$-$6.516293&&26661223680175.4494&$-$35659200\\
+13&$-$9.031266&&$-$35924271856517.5776&\\
+14&$-$8.862985&&37011913164510.06096&\\
+15&$-$9.52381&&$-$28597982473610.60823&\\
+16&$-$9.859239&&16030288189540.02726&\\
+17&$-$7.46877&&$-$6151819202689.3371&\\
+18&$-$4.592177&&1445082468546.0009&\\
+19&$-$2.272676&&$-$156640248866.26116&\\
+\end{tabular}
+\caption{The functional. All entries are exact. The columns $(a_i,b_i)$ and $(F_i,\kappa_i)$ describe the same two functions.}\label{tab}
+\end{table}
+
+Put $x=1/m^2\in(0,1]$ and $t=xz=p^2/m^2$. Then $m^2(2m^2-p^2)=x^{-2}(2-t)$, and $H=\frac{(2-t)(1+t)P_J(1-2t)-2t^2}{1-t^2}$. Define
+\begin{equation}\label{G}G_J(x)=\int_0^1f(p)\,(2-t)\,P_J(1-2t)\,dp-x^2\int_0^1k(p)\,H\,dp .\end{equation}
+Then $x^{-2}G_J(x)=\Phi_f(m,J)-\Phi_k(m,J)$.
+
+\begin{theorem}\label{pos} $G_J(x)>0$ for all real $x\in(0,1]$ and all even $J\ge0$.\end{theorem}
+
+\begin{proof}[Proof of Theorem \ref{main} from Theorem \ref{pos}] By (H1) and Theorem \ref{pos}, $\int_{m\le\Lambda}\Phi_f\,d\mu-\int_{m\le\Lambda}\Phi_k\,d\mu=\int_{m\le\Lambda}m^4G_J(m^{-2})\,d\mu\ge0$ for every $\Lambda$. Let $\Lambda\to\infty$ and use (H2): $\int_0^1f(p)p^{-2}dp-g_0\int_0^1k(p)\,dp\ge0$. Here
+\[\int_0^1\frac{f(p)}{p^2}\,dp=\sum_{i=0}^{19}\frac{F_i}{2(i+1)}=2.97730\ldots,\qquad\int_0^1k(p)\,dp=\sum_{i=0}^{12}\frac{\kappa_i}{2(i+1)}=0.9999999\ldots>0,\]
+and the quotient of these two rational numbers is $346547449091951/116396269322912$. Restoring the units gives the claim, since $g_0/(8\pi G)$ has the dimension $M^{-6}$.\end{proof}
+
+\textbf{Notation.} $N=J+\frac72$, $b=2N\sqrt x$ (the impact parameter), $\beta=xJ(J+7)=\frac{b^2}4-\frac{49x}4$, and
+\[F^{[j]}=\int_0^1f(p)\,p^{2j}dp=\sum_i\frac{F_i}{2(i+j+2)},\qquad K^{[j]}=\int_0^1k(p)\,p^{2j}dp=\sum_i\frac{\kappa_i}{2(i+j+1)},\]
+and $\|k\|=\int_0^1|k(p)|\,dp$.
+
+\textbf{Plan.} We prove Theorem \ref{pos} in three regions, which cover all even $J\ge0$ and all $x\in(0,1]$:
+\begin{itemize}\itemsep1pt
+\item[1.] $J\le200$ with all $x\in[0,1]$, and $202\le J\le500$ with $b\le200$;
+\item[2.] $J\ge502$ with $b\le200$;
+\item[3.] $J\ge202$ with $b\ge200$.
+\end{itemize}
+In regions 1 and 2, $G_J$ is a polynomial up to a very small explicit error, and its positivity is checked by computer. In region 3 it follows from integration by parts and an envelope for $P_J$, with finitely many numerical inequalities at the end.
+
+\section{Regions 1 and 2}\label{small}
+\textbf{Region 1.} By direct computation
+\begin{equation}\label{alg}H=Q_J(t)-\frac1{1+t},\qquad Q_J(t)=\frac{(2-t)P_J(1-2t)+1-2t}{1-t}.\end{equation}
+$Q_J$ is a polynomial because $P_J(-1)=1$. So $G_J(x)$ equals a polynomial in $x$ with rational coefficients plus $x^2\int_0^1\frac{k(p)}{1+t}dp$. For the last term we replace $\frac1{1+t}$ by a polynomial. The first program uses $U$ with $(1+t)U(t)=1-T_{60}(2t-1)/T_{60}(-3)$, where $T_n$ is the Chebyshev polynomial; then
+$|U(t)-\frac1{1+t}|\le1/T_{60}(3)<10^{-45}$ on $[0,1]$. The second uses $V$ with $(1+t)V(t)=1-W(t)$, $W=\frac{T_{40}(1-2t)+1}{T_{40}(3)+1}$, so that $|V(t)-\frac1{1+t}|\le2/(T_{40}(3)+1)<10^{-29}$. The error in $G_J$ is at most this number times $\|k\|$, which is bounded by $(\int_0^1k^2dp)^{1/2}<4.66$ or by $\sum|\kappa_i|/(2i+2)$. What remains is to show that finitely
+many explicit polynomials, minus these errors, are positive on $[0,1]$ or on $[0,(100/N)^2]$.
+
+\textbf{Region 2.} Let $\varepsilon=\frac1{J(J+7)}$, so that $x=\beta\varepsilon$. From $P_J(1-2t)=\sum_l\frac{(-J)_l(J+7)_l}{(4)_l\,l!}t^l$ and $(J-i)(J+7+i)=J(J+7)-i(i+7)$,
+\begin{equation}\label{hyp}P_J(1-2xz)=\sum_{l=0}^J\frac{(-1)^l\beta^l}{(4)_l\,l!}\prod_{i=0}^{l-1}\big(1-\varepsilon\,i(i+7)\big)\,z^l .\end{equation}
+For the given $J$ all factors lie in $[0,1]$. With $\frac{2-t}{1-t}=2+t+t^2+\dots$ and $\frac{2t^2}{1-t^2}=2\sum_{i\ge0}t^{2+2i}$ we get
+\begin{equation}\label{Gexp}\begin{split}G_J(x)={}&\sum_{l=0}^J\frac{(-1)^l\beta^l}{(4)_l\,l!}\prod_{i<l}\big(1-\varepsilon\,i(i+7)\big)\Big[2F^{[l]}-xF^{[l+1]}-x^2\Big(2K^{[l]}+\sum_{i\ge1}x^iK^{[l+i]}\Big)\Big]\\&+2\sum_{i\ge0}x^{4+2i}K^{[2+2i]}.\end{split}\end{equation}
+In region 2 we have $0\le\beta\le\frac{b^2}4\le10^4$ and $0<\varepsilon\le\varepsilon_0=\frac1{502\cdot509}$, hence $x<0.04$. We cut \eqref{Gexp} at $l\le L<502$, at $i\le I$, and in the product at the power $\varepsilon^{M_\varepsilon}$. The errors are bounded as follows.
+\begin{itemize}\itemsep1pt
+\item[(a)] $l>L$: the product is in $[0,1]$. The ratio of consecutive terms of $\beta^l/((4)_l\,l!)$ is at most $\frac{10^4}{(L+5)(L+2)}<\frac12$, so the sum is at most twice its first term, times a bound for the bracket.
+\item[(b)] Powers of $\varepsilon$: the coefficient of $(-\varepsilon)^m$ in the product is the elementary symmetric function $e_m$ of the numbers $i(i+7)$, $i<l$. With $S=\sum_{i<l}i(i+7)$ one has $e_m\le S^m/m!$, and by Maclaurin's inequality $e_m\le\binom lm(S/l)^m$. The first program uses the first bound, the second program the other one.
+\item[(c)] The cut in $i$: since $|P_J|\le1$, the two remainders are at most $\frac{x^{I+3}}{1-x}\|k\|$ and $\frac{2x^{2I+6}}{1-x^2}\|k\|$.
+\end{itemize}
+What remains is a polynomial in $(\beta,\varepsilon)$. We show that it is larger than the total error for \emph{all real} $\beta\in[0,10^4]$ and $\varepsilon\in[0,\varepsilon_0]$. This is more than needed, and it settles all $J\ge502$ at once. The limit $\varepsilon=0$ is the transform to impact parameter space of \cite{CMRS}.
+
+\section{Region 3: large impact parameter}\label{large}
+In this section $J\ge202$ is even, $N\ge205.5$ and $b\ge200$. A prime on $P$ or $q$ is $d/dz$, and $P(z)=P_J(1-2xz)$. In this notation $P(1)=P_J(1-2x)$.
+
+\textbf{Integration by parts.} The Gegenbauer equation gives $z(1-xz)P''+(4-8xz)P'+\beta P=0$. For a smooth function $q$ on $[0,1]$ put
+\[\mathcal Lq=z(1-xz)q''-2(1-2xz)q'+6xq .\]
+Inserting the equation for $\beta P$ and integrating by parts twice gives
+\begin{equation}\label{ibp}\begin{split}\beta\int_0^1qP\,dz={}&3q(0)+\big[(1-x)q'(1)+(6x-3)q(1)\big]P(1)\\&-q(1)(1-x)P'(1)-\int_0^1(\mathcal Lq)P\,dz .\end{split}\end{equation}
+Indeed, the first integration by parts leaves $\int_0^1rP'dz-(1-x)q(1)P'(1)$ with $r=z(1-xz)q'+(6xz-3)q$; the second uses $r(0)=-3q(0)$, $P(0)=1$ and $r'=\mathcal Lq$.
+
+\textbf{The two terms of $G_J$.} With $dp=dz/(2p)$, the first integral in \eqref{G} is $\int_0^1q_0P\,dz$, where $q_0=\frac12zF(z)(2-xz)$. The second term is
+\[-x^2\int_0^1q_\kappa P\,dz+2x^4K(x),\qquad q_\kappa=\frac{\kappa(z)(2-xz)}{2(1-xz)},\qquad K(x)=\int_0^1\frac{k(p)\,p^4}{1-x^2p^4}dp=\sum_{i\ge0}x^{2i}K^{[2+2i]}.\]
+Let $q_{i+1}=\mathcal Lq_i$. Applying \eqref{ibp} $n$ times gives
+\begin{equation}\label{it}\int_0^1q_0P\,dz=\sum_{i=0}^{n-1}\frac{(-1)^i3q_i(0)}{\beta^{i+1}}+R_1P(1)+R_2(1-x)P'(1)+\frac{(-1)^n}{\beta^n}\int_0^1q_nP\,dz,\end{equation}
+\[R_1=\sum_{i=0}^{n-1}\frac{(-1)^i}{\beta^{i+1}}\big[(1-x)q_i'(1)+(6x-3)q_i(1)\big],\qquad R_2=-\sum_{i=0}^{n-1}\frac{(-1)^i}{\beta^{i+1}}q_i(1).\]
+The $q_i$ are polynomials in $x$ and $z$, computed exactly from $\mathcal Lz^i=i(i-3)z^{i-1}+x(6+5i-i^2)z^i$. Since $q_0(0)=0$ and $q_1(0)=-2F(0)$, the first sum starts with $6F(0)/\beta^2\approx96F(0)/b^4$, and $F(0)=15.37\ldots>0$. The terms with $P(1)$ and $P'(1)$ oscillate; they need an envelope.
+
+\begin{lemma}\label{env} Let $J\ge J_1$ be even numbers, $S=\sin\theta$ with $0<\theta<\pi$, $\frac{35}{4N^2S^2}<1$, $w(\theta)=S^{7/2}P_J(\cos\theta)$, $Q=N^2\big(1-\frac{35}{4N^2S^2}\big)$ and $A_1=|P_{J_1}(0)|\,(J_1+\frac72)^{7/2}$. Then
+\[Q\,w^2+(dw/d\theta)^2\le N^2\big(A_1N^{-7/2}\big)^2,\qquad\text{in particular}\quad|w|\le A_1N^{-7/2}\Big(1-\frac{35}{4N^2S^2}\Big)^{-1/2}.\]\end{lemma}
+\begin{proof} The Gegenbauer equation gives $\ddot w+Qw=0$, with dots for $d/d\theta$ and $Q=N^2-\frac{35}{4S^2}$. On $(0,\frac\pi2]$ the function $Q$ does not decrease, so $\frac d{d\theta}(Qw^2+\dot w^2)=\dot Qw^2\ge0$. At $\theta=\frac\pi2$ we have $\dot w=0$, since $J$ is even, and $w=P_J(0)$. Hence $Qw^2+\dot w^2\le N^2P_J(0)^2$ on $(0,\frac\pi2]$, and on
+the other half by symmetry. It remains to see that $\varrho_n=|P_{2n}(0)|(2n+\frac72)^{7/2}$ decreases in $n$. We have $|P_{2n}(0)|=\frac{(1/2)_n}{(4)_n}$, and with $y=n+\frac94$
+\[\log\frac{\varrho_{n+1}}{\varrho_n}=-2\operatorname{artanh}\frac7{4y}+7\operatorname{artanh}\frac1{2y}=\sum_{j\ge0}\frac{7\,(1/2)^{2j+1}-2\,(7/4)^{2j+1}}{(2j+1)\,y^{2j+1}} .\]
+The series converges, since $y\ge\frac94>\frac74$. The term $j=0$ vanishes and all others are negative.\end{proof}
+
+We use $J_1=202$, for which $A_1=38.304\ldots$ At $z=1$ we have $\cos\theta=1-2x$, $S=2\sqrt{x(1-x)}$, and $NS=b\sqrt{1-x}=:b'$.
+
+\textbf{The oscillating terms.} From $2x(1-x)=\frac12S^2$ one gets $(1-x)P'(1)=\frac S2\frac{dP_J}{d\theta}=S^{-7/2}\big[\frac S2\dot w-\frac74(1-2x)w\big]$. Therefore
+\[R_1P(1)+R_2(1-x)P'(1)=S^{-7/2}\Big[\big(R_1-\tfrac74(1-2x)R_2\big)w+\tfrac S2R_2\,\dot w\Big],\]
+and by the Cauchy--Schwarz inequality and Lemma \ref{env}
+\begin{equation}\label{osc}\big|R_1P(1)+R_2(1-x)P'(1)\big|\le\frac{A_1}{b'^{7/2}}\bigg[\frac{\big(R_1-\frac74(1-2x)R_2\big)^2}{1-35/(4b'^2)}+\frac{b'^2R_2^2}4\bigg]^{1/2}.\end{equation}
+This needs $b'^2>\frac{35}4$. For all $x\in(0,1]$, also near $x=1$ where $b'\to0$, we have
+\begin{equation}\label{two}|P(1)|\le1,\qquad|(1-x)P'(1)|\le2 .\end{equation}
+For $b'\le4$ this follows from Bernstein's inequality: $P_J(\cos\theta)$ is a trigonometric polynomial of degree $J$ bounded by $1$, so $|(1-x)P'(1)|\le\frac S2J\le\frac{b'}2\le2$. For $b'\ge4$ use \eqref{osc} with $R_1=0$, $R_2=1$, and $(1-2x)^2\le1$. The bound obtained decreases in $b'$, and at $b'=4$ it is
+$\frac{A_1}{128}\big[\frac{49/16}{1-35/64}+4\big]^{1/2}<0.99$.
+
+\begin{lemma}\label{int} $\int_0^1|P_J(1-2xz)|\,dz\le\frac{C_1}{b^2}\,\ell(x)$, where $\ell(x)=\min\big(\frac1{1-x},4\big)$, $\ell(1)=4$, and $C_1=12+\frac43A_1\,12^{-3/4}\big(1-\frac{35}{48}\big)^{-1/2}=27.22\ldots$\end{lemma}
+\begin{proof} Let $g(w)=1$ for $w<12$ and $g(w)=\min\big(1,A_1w^{-7/4}(1-\frac{35}{4w})^{-1/2}\big)$ for $w\ge12$. This function does not increase, and $\int_0^\infty g\,dw\le C_1$. With $t=\sin^2\frac\theta2$ we have $N^2S^2=4N^2t(1-t)$, so $|P_J(1-2t)|\le g\big(4N^2t(1-t)\big)$ by Lemma \ref{env} and $|P_J|\le1$.
+If $t\le x<1$ then $4N^2t(1-t)\ge4N^2(1-x)t$, so $\int_0^x|P_J(1-2t)|dt\le\frac{C_1}{4N^2(1-x)}$. If $t\le\frac12$ then $4N^2t(1-t)\ge2N^2t$, and since $|P_J(1-2t)|$ is symmetric under $t\to1-t$, $\int_0^x|P_J(1-2t)|dt\le2\cdot\frac{C_1}{2N^2}$. Divide by $x$ and use $b^2=4N^2x$.\end{proof}
+
+\textbf{The second term.} For $x\le0.8$ we use \eqref{ibp} once, with $q=q_\kappa$. Since $\kappa(1)=0$, we have $q_\kappa(1)=0$ and $(1-x)q_\kappa'(1)=\frac{2-x}2\kappa'(1)$; also $q_\kappa(0)=\kappa(0)$. So
+\begin{equation}\label{sec}\int_0^1q_\kappa P\,dz\le\frac1\beta\Big[3\kappa(0)+\frac{2-x}2|\kappa'(1)|\,|P(1)|+\sup_{[0,1]}|\mathcal Lq_\kappa|\,\frac{C_1\ell(x)}{b^2}\Big],\end{equation}
+with $|P(1)|\le A_1b'^{-7/2}\big(1-\frac{35}{4b'^2}\big)^{-1/2}$. For $x>0.8$ we write $q_\kappa=\kt(z)\,\frac{1-z}{1-xz}\,\frac{2-xz}2$. The last two factors are in $[0,1]$, hence $\big|\int_0^1q_\kappa P\,dz\big|\le\frac{4C_1}{b^2}\sup_{[0,1]}|\kt|$.
+
+\textbf{The combination.} Put $X=x^2b^2$. Then $b^4\cdot2x^4K(x)=2K(x)X^2$ and $b^4x^2\int q_\kappa P\,dz=X\,b^2\!\int q_\kappa P\,dz$. So
+\begin{equation}\label{quad}b^4G_J(x)\ \ge\ a-cX+2K(x)X^2 .\end{equation}
+For $x\le0.8$, $a$ is a lower bound for $b^4$ times the first sum in \eqref{it}, minus $b^4$ times the right side of \eqref{osc}, minus $b^4\beta^{-n}\sup|q_n|\,C_1\ell(x)/b^2$; and $c$ is an upper bound for $b^2$ times the right side of \eqref{sec}. For $x>0.8$ we use \eqref{two} in place of \eqref{osc} and put this term into $c$, because $b^4=X\,b^2/x^2$: then $a$ is as before without the
+term from \eqref{osc}, and $c$ is an upper bound for $4C_1\sup|\kt|+\frac{b^2}{x^2}\big(|R_1|+2|R_2|\big)$.
+
+\textbf{The criterion on boxes.} We divide the set of all $(x,1/b)$ with $0\le x\le1$ and $b\ge\max(200,411\sqrt x)$ into finitely many boxes; the value $1/b=0$ is included. The second condition on $b$ is $N\ge205.5$. On each box we compute rigorous bounds $a$, $c$ and $\underline K>0$ such that \eqref{quad} holds with them and $K(x)\ge\underline K$, and $X_{\min}$, the smallest value of $x^2b^2$ on
+the box. The right side of \eqref{quad} is positive on the whole box if
+\begin{equation}\label{crit}\begin{split}\text{either}\quad&a>0\ \text{ and }\ \big(c<0\ \text{ or }\ c^2<8a\underline K\big),\\\text{or}\quad&4\underline KX_{\min}>c\ \text{ and }\ a-cX_{\min}+2\underline KX_{\min}^2>0 .\end{split}\end{equation}
+In the first case the quadratic has no zero with $X\ge0$. In the second case $X_{\min}$ lies to the right of its vertex. Every box satisfies \eqref{crit}, by both programs.
+
+\textbf{Why it works.} For fixed small $x$ and large $b$ the right side of \eqref{quad} is about $96F(0)-12\kappa(0)X+2K(x)X^2$. Here $F(0)>0$, $\kappa(0)=-132.2\ldots<0$, and $K(x)>0$. The first number decides at $X=0$, the second at intermediate $X$. The third comes from the term $-2p^4/(m^4-p^4)$ in \eqref{C}. It is what remains at fixed mass when the spin goes to infinity.
+
+\section{The computations}\label{comp}
+Each region was treated by two programs that use different arithmetic and different tests of positivity. We describe them so that they can be written again. The programs are in the folder \texttt{programs} of \url{https://github.com/arhancanli/quantavane-tree-level-r4-bound}, with a list of commands and running times. The first program uses ball arithmetic (Arb, through python-flint).
+The second uses exact integers and rational numbers in regions 1 and 2, and interval arithmetic (mpmath) in region 3.
+
+\textbf{Region 1, first program.} The polynomial of Section \ref{small} is built from the hypergeometric coefficients. With $x=\sin^2\frac\theta2$ the range of $\theta$ is cut into pieces of length at most $1.2/N$. On each piece the polynomial is expanded at the midpoint, in balls with $900$ bits. The terms of order above $18$ are added to the error by their absolute values. The Taylor polynomial of
+degree $18$ is bounded from below by its constant term minus the absolute values of the other terms; positive even terms are dropped. If this fails the piece is halved.
+
+\textbf{Region 1, second program.} $P_J$ comes from the three-term recurrence, all coefficients are exact rational numbers, and the interval is mapped to $[0,1]$. Then the program shows that there is no zero, by Descartes' rule of signs: if $p(0)>0$, $p(1)>0$ and the coefficients of $(1+y)^{\deg p}\,p(1/(1+y))$ have no sign change, then $p>0$ on $[0,1]$. Otherwise the interval is halved.
+
+\textbf{Region 2, first program.} $L=500$, $I=8$, $M_\varepsilon=160$; the total error is below $1.7\cdot10^{-15}$. The range $0\le b\le200$ is cut into $167$ equal pieces. On each piece the polynomial is expanded in $\beta$ at the midpoint. Its coefficients are polynomials in $\varepsilon$, evaluated in balls; $[0,\varepsilon_0]$ and the pieces in $\beta$ are halved, until the test of region 1 succeeds.
+
+\textbf{Region 2, second program.} $L=330$, $I=16$, $M_\varepsilon=160$; the total error is below $5\cdot10^{-19}$. All coefficients are exact rational numbers. The range of $b$ is cut into $100$ pieces of length $2$. On each piece $\beta$ is an affine function of $y\in[-1,1]$, and $\varepsilon=\varepsilon_0w$ with $w\in[0,1]$. The coefficients are rounded to multiples of $2^{-420}$, and all rounding errors are counted.
+The terms of degree above $16$ in $y$ and above $5$ in $w$, after recentring in $w$, go into the error. The polynomial is positive on a cell if all its tensor Bernstein coefficients are larger than the error. Otherwise the cell is halved in $y$ or in $w$. The program was run in $25$ parts of four pieces each. The expansion \eqref{Gexp} was compared with the exact $G_J$ at $J=502$ and $J=802$.
+
+\textbf{Region 3.} The first program takes $n=9$, $200$ intervals in $x$ and, for each, $24$ intervals in $1/b$. The second takes $n=10$, $160$ intervals in $x$ and $30$ in $1/b$. The end points in $1/b$ are spaced quadratically. The supremum of $|q_n|$ over $z$ is bounded by enclosures on $200$ subintervals in the first program, and by Bernstein coefficients on $16$ subintervals in the second.
+For $K(x)$ the series is cut after the term $i=I_0$, with $I_0\ge899$. The remainder is at most $\sup|\kt|/(8I_0)$, because $\frac{1-z}{1-x^2z^2}\le\frac1{1+z}$ and $\int_0^1\frac{p^{4I_0+9}}{1+p^2}dp\le\frac1{8I_0}$; here $\sup|\kt|<135$.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{l|l|l}
+region&first program (balls)&second program\\\hline
+1: $J\le200$, all $x$&positive, 28874 pieces&positive, exact, 2905 intervals\\
+1: $202\le J\le350$, $b\le200$&positive, 14951 pieces&positive, exact, 2441 intervals\\
+1: $352\le J\le500$, $b\le200$&positive, 15512 pieces&positive, exact, 2843 intervals\\
+2: $J\ge502$, $b\le200$&positive, 8058 pieces&positive, exact, 670 cells\\
+3: $J\ge202$, $b\ge200$&positive, $n=9$&positive, intervals, $n=10$
+\end{tabular}
+\caption{Results. Together the rows cover all even $J\ge0$ and all $x\in(0,1]$.}\label{res}
+\end{table}
+
+The results are in Table \ref{res}. This proves Theorem \ref{pos}, and with it Theorem \ref{main}.\hfill$\square$
+
+\textbf{What the proof rests on.} In regions 1 and 2 the two programs share no code. They differ in the way the polynomials are built or cut off, in the arithmetic and in the test. In region 3 they share the formulas of Section \ref{large}, which are proved above; the programs compute the numbers in them separately. Both were written within this project. A reader has to trust Arb, FLINT and mpmath or write the programs again.
+The proof has not been formalised.
+
+\textbf{Tests that are not part of the proof.} A further program, which shares no code with the others, evaluates \eqref{G} directly, by Gaussian quadrature and by exact moments. At about $4\cdot10^5$ sample points with $J\le80000$ no value $\le0$ was found; a shorter version of this program is in the folder \texttt{programs}. The functional comes close to zero in places.
+At $x=1$, $J=0$ the value is $G_0=5.49\cdot10^{-4}$. The tightest spot we found in region 2 is $J=2238$, $b\approx58.58$, where $b^4G_J=0.00319$; in comparison $96F(0)=1475.7$. These are numerical values. The formula \eqref{it}, the bound \eqref{osc} and Lemma \ref{int} were also compared with direct evaluation at sample points.
+
+\section{Remarks}\label{rem}
+\textbf{The constant.} Our functional uses \eqref{S1} and \eqref{S2} only. The null constraint of \cite[(3.40)]{CMRS} is already part of \eqref{S2}. The computation of \cite{AKR} uses more null constraints, and its value $2.969$ is lower than ours by $0.3$ per cent. With more coefficients in $F$ and $\kappa$ our own linear programs also gave slightly smaller numbers. These are floating-point values,
+and we did not prove positivity for them. The same method should apply: the regions would have to be moved to larger $J$ and $b$.
+
+\textbf{The lower bound.} $g_0\ge0$ follows at once from $g_0=\langle2\rangle$; see \cite{CMRS}.
+
+\textbf{Open.} (a) What is the exact optimum of this problem, and which amplitude, if any, attains it? (b) Can (H2) be proved for a class of theories, for instance for tree-level amplitudes with an assumed Regge behaviour? (c) How large are the corrections to Theorem \ref{main} from massless loops when $GM^8$ is small but not zero?
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{CMRS} S.~Caron-Huot, D.~Maz\'a\v c, L.~Rastelli, D.~Simmons-Duffin, Sharp boundaries for the swampland, JHEP 07 (2021) 110, arXiv:2102.08951. Equation numbers are those of arXiv version 2.
+\bibitem{AKR} J.~Albert, W.~Knop, L.~Rastelli, Where is tree-level string theory?, arXiv:2406.12959. Equation numbers are those of arXiv version 2.
+\bibitem{CMRS2} S.~Caron-Huot, D.~Maz\'a\v c, L.~Rastelli, D.~Simmons-Duffin, AdS bulk locality from sharp CFT bounds, JHEP 11 (2021) 164, arXiv:2106.10274.
+\bibitem{Can} A.~Canli, The $R^4$ coefficient in ten dimensions is not bounded away from zero by crossing, analyticity and unitarity alone, preprint, December 2026, \url{https://github.com/arhancanli/quantavane-r4-bootstrap-axioms}.
+\bibitem{Gue} A.~Guerrieri, scone: a cone solver for the S-matrix bootstrap, arXiv:2612.18881.
+\end{thebibliography}
+\end{document}
